@@ -164,7 +164,10 @@ h1{font-size:66px}table{font-size:36px}
 .scb p:last-child{border:0}.scb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scb b{margin-left:auto;color:#7ff2d0;white-space:nowrap}
 .scb .s1 p{flex-direction:row-reverse}.scb .s1 b{margin-left:0;margin-right:auto}
 .ball2{width:36px;height:36px;flex:none}
-</style><div id=fb></div><div id=cr class="g row"></div><div id=full class=g></div><div id=pop></div><script>""" + COMMON + r"""
+</style><style>.hr{display:flex;align-items:center;border-top:1px solid #ffffff1f;padding:0 24px}.hr>b{width:70px;text-align:center;color:#19e6e6}
+.hc{flex:1;display:flex;align-items:center;gap:16px}.hc.c0{justify-content:flex-end}.hc.c1{flex-direction:row-reverse;justify-content:flex-end}.hc .ks{flex:none}
+.hr .ks i{width:36px;height:36px;line-height:32px;font-size:24px}.pr2 .sp{width:0}.pr2 .tn{flex:none}
+.pr2 .ks{justify-content:center}</style><div id=fb></div><div id=cr class="g row"></div><div id=full class=g></div><div id=pop></div><script>""" + COMMON + r"""
 let S,rev=-1,off=0,last=null;
 const badge=t=>`<div style="background:${E(S.t[t].c)}">${pic({img:S.t[t].logo})}${E(S.t[t].s)}</div>`;
 const balls=a=>a.map(x=>`<span class="ball ${x=='4'?'r4':x=='6'?'r6':x[0]=='W'&&x!='Wd'&&!x.startsWith('Wd')?'W':''}">${E(x)}</span>`).join('');
@@ -222,7 +225,7 @@ football=function(){let f=S.f,sec=Math.floor(f.base+(f.start?Date.now()/1000+off
  let mm=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
  let cards=t=>`<span class="rcs r${t}">${'<i class=rc></i>'.repeat(f.st['Red cards'][t])}</span>`;
  let side=t=>{let a=[flag(S.t[t]),`<i class=dot style="background:${E(S.t[t].c)}"></i>`,`<span>${E(S.t[t].s)}</span>${cards(t)}`];return (t?a.reverse():a).join('')};
- let a=`${S.title||S.stage?`<div class=ttl>${E([S.title,S.stage].filter(x=>x).join(' · '))}</div>`:''}<div class=bug><div class=cap>${side(0)}<b class=n>${f.g[0]}</b>${S.logo?`<img class=mid src="${E(S.logo)}">`:'<em>-</em>'}<b class=n>${f.g[1]}</b>${side(1)}</div>${f.add?`<div class=plus>+${f.add}</div>`:''}</div>`;
+ let a=`${S.title||S.stage?`<div class=ttl>${E([S.title,S.stage].filter(x=>x).join(' · '))}</div>`:''}<div class=bug><div class=cap>${side(0)}<b class=n>${f.g[0]}</b>${S.logo?`<img class=mid src="${E(S.logo)}">`:'<em>-</em>'}<b class=n>${f.g[1]}</b>${side(1)}</div>${f.add&&!['HT','FT','ET HT','AET','PENALTIES'].includes(f.period)?`<div class=plus>+${f.add}</div>`:''}</div>`;
  let lab=PN[f.period]||f.period,stop=['HT','FT','ET HT','AET','PENALTIES'].includes(f.period);
  let clk=stop?`<div class=time><span class=tm0>${lab}</span></div>`:`<div class=time><span class=pl2>${lab}</span><span class=tm0>${over?mm(lim):mm(sec)}</span>${over?`<span class=ov>+${mm(sec-lim)}</span>`:''}</div>`;
  if(a!==h1_||!fb.firstChild){h1_=a;fb.innerHTML=a+'<div></div>'}fb.lastChild.innerHTML=clk;fb.className=''};
@@ -298,12 +301,17 @@ full=function(){
 const pen=document.createElement('div');pen.id='pen';document.body.appendChild(pen);let penH='';
 setInterval(()=>{let P2=S&&S.pen,on=!!(P2&&S.sport=='football'&&S.show&&S.screen=='bar');pen.style.display=on?'block':'none';if(!on)return;
  big.style.display='none';document.getElementById('pop').style.visibility='hidden';fb.style.opacity=1;fb.style.transform='none';
- let len=Math.max(5,P2.k[0].length,P2.k[1].length),from=Math.max(0,len-10),sc=t=>P2.k[t].filter(x=>x.g).length;
- let row=t=>`<div class=pr2>${flag(S.t[t])}<span class=tn style="border-bottom:6px solid ${E(S.t[t].c)}">${E(S.t[t].n)}</span><div class=ks>${Array.from({length:len-from},(_,i)=>{let k=P2.k[t][i+from];return k?`<i class="${k.g?'g':k.r=='save'?'sv':'x'}${P2.last==t&&i+from==P2.k[t].length-1?' new':''}">${k.g?'✓':k.r=='save'?'S':k.r=='post'?'P':'✕'}</i>`:'<i></i>'}).join('')}</div><span class=tot>${sc(t)}</span></div>`;
+ let len=Math.max(P2.k[0].length,P2.k[1].length),page=Math.max(0,Math.ceil(len/5)-1),sc=t=>P2.k[t].filter(x=>x.g).length;
+ let mark=k=>k?`<i class="${k.g?'g':'x'}">${k.g?'✓':'✕'}</i>`:'<i></i>';
+ let team=t=>`${flag(S.t[t])}<span class=tn style="border-bottom:6px solid ${E(S.t[t].c)}">${E(S.t[t].n)}</span>`;
+ let row=t=>`<div class=pr2>${team(t)}<div class=ks>${Array.from({length:5},(_,i)=>mark(P2.k[t][page*5+i])).join('')}</div><span class=tot>${sc(t)}</span></div>`;
+ let body=row(0)+row(1);
+ if(P2.all){let h2=Math.min(64,Math.floor(640/Math.max(5,len)));
+  let cell=(t,i)=>{let k=P2.k[t][i];return `<div class="hc c${t}">${k?`<span>${E(k.n)}</span><div class=ks>${mark(k)}</div>`:''}</div>`};
+  body=`<div class=pr2>${team(0)}<span class=tot>${sc(0)}</span><span class=tot>${sc(1)}</span><span class=sp></span>${team(1)}</div>`+Array.from({length:len},(_,i)=>`<div class=hr style="height:${h2}px;font-size:${Math.min(36,h2-14)}px">${cell(0,i)}<b>${i+1}</b>${cell(1,i)}</div>`).join('')}
  let l=P2.last!=null&&P2.k[P2.last].at(-1);
- let foot=P2.win!=null?`${E(S.t[P2.win].n)} WIN ${sc(P2.win)}-${sc(1-P2.win)} ON PENALTIES`:l&&l.n?`${E(l.n)}: ${l.g?'SCORED':l.r=='save'?'SAVED BY '+E(l.gk):l.r=='post'?'HIT THE POST':'MISSED'}`:'';
- let word=l?{goal:'GOAL!',save:'SAVED!',miss:'MISSED!',post:'OFF THE POST!'}[l.r||(l.g?'goal':'miss')]:'';
- let h=`${word?`<div class="wd ${l.r||''}" data-n="${P2.k[0].length+P2.k[1].length}">${word}</div>`:''}<div class=ph2>PENALTY SHOOTOUT</div><div class=frame><div style="border-radius:20px;overflow:hidden">${row(0)}${row(1)}</div></div>${foot?`<div class=pf>${foot}</div>`:''}`;
+ let foot=P2.win!=null?`${E(S.t[P2.win].n)} WIN ${sc(P2.win)}-${sc(1-P2.win)} ON PENALTIES`:!P2.all&&l?`${E(l.n)}: ${l.g?'SCORED':l.r=='save'?'SAVED':'MISSED'}`:'';
+ let h=`<div class=ph2>PENALTY SHOOTOUT${page&&!P2.all?' · SUDDEN DEATH':''}</div><div class=frame><div style="border-radius:20px;overflow:hidden;background:#08080c">${body}</div></div>${foot?`<div class=pf>${foot}</div>`:''}`;
  if(h!==penH){penH=h;pen.innerHTML=h}},200);
 poll()</script>"""
 
@@ -526,9 +534,9 @@ function kick(g){let t=turn(),all=S.t[t].p.map((p,i)=>i).filter(i=>i<num()&&!sen
  listP(S.t[t].n+': ke kick nilo?',t,i=>all.includes(i)&&count(S.t[t].p[i].n)<=round,i=>act(()=>{let K=S.t[1-t].p.slice(0,num()),ps=spots(S.t[1-t],K.length),gk=K[ps.reduce((a,v,j)=>v[1]<ps[a][1]?j:a,0)];S.pen.k[t].push({n:S.t[t].p[i].n,r:g,g:g=='goal',gk:gk?gk.n:''});S.pen.last=t;S.pen.win=winner(S.pen.k)}))}
 function penUndo(){act(()=>{let P2=S.pen;if(P2.last==null)return false;let t=P2.k[0].length+P2.k[1].length;let lastT=(t-1)%2?1-P2.first:P2.first;P2.k[lastT].pop();P2.last=t>1?1-lastT:null;P2.win=winner(P2.k)})}
 function penBox(){let P2=S.pen;if(!P2)return '<h3>Penalty shootout</h3>Ke age kick nibe?'+grid([0,1].map(t=>btn(E(S.t[t].n),`penStart(${t})`,'y')).join(''));
- let sc=t=>P2.k[t].map(x=>x.g?'✅':x.r=='save'?'🧤':'❌').join('')+' '+P2.k[t].filter(x=>x.g).length;
- return `<div class=box><h3>Penalty shootout</h3>${[0,1].map(t=>`<p><b>${E(S.t[t].s)}</b> ${sc(t)}</p>`).join('')}${P2.win!=null?`<h3>${E(S.t[P2.win].n)} joyi</h3>`:`<p>Ekhon kick: <b>${E(S.t[turn()].n)}</b></p>`+grid(btn('⚽ GOAL',"kick('goal')",'green')+btn('🧤 SAVE',"kick('save')",'y')+btn('✕ MISS (baire)',"kick('miss')",'red')+btn('▌POST / BAR',"kick('post')",'red'))}
- ${grid(btn('Last kick muchun','penUndo()')+btn('Shootout bondho',"confirm('Shootout muche jabe. Bondho?')&&act(()=>{S.pen=null;S.f.period='AET'})",'red'))}</div>`}
+ let sc=t=>P2.k[t].map(x=>x.g?'✅':'❌').join('')+' '+P2.k[t].filter(x=>x.g).length;
+ return `<div class=box><h3>Penalty shootout</h3>${[0,1].map(t=>`<p><b>${E(S.t[t].s)}</b> ${sc(t)}</p>`).join('')}${P2.win!=null?`<h3>${E(S.t[P2.win].n)} joyi</h3>`:`<p>Ekhon kick: <b>${E(S.t[turn()].n)}</b></p>`+grid(btn('⚽ GOAL',"kick('goal')",'green')+btn('🧤 SAVE',"kick('save')",'red')+btn('✕ MISS',"kick('miss')",'red'))}
+ ${grid(btn(P2.all?'Sob kick: ON':'Sob kick dekhao','act(()=>{S.pen.all=!S.pen.all})',P2.all?'y':'')+btn('Last kick muchun','penUndo()')+btn('Shootout bondho',"confirm('Shootout muche jabe. Bondho?')&&act(()=>{S.pen=null;S.f.period='AET'})",'red'))}</div>`}
 const render7=render;
 render=function(){render7();if(S.sport!='football'||tab!='Match')return;
  m.insertAdjacentHTML(S.pen?'afterbegin':'beforeend',penBox());
