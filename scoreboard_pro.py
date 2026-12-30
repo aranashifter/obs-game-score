@@ -167,7 +167,40 @@ h1{font-size:66px}table{font-size:36px}
 </style><style>.hr{display:flex;align-items:center;border-top:1px solid #ffffff1f;padding:0 24px}.hr>b{width:70px;text-align:center;color:#19e6e6}
 .hc{flex:1;display:flex;align-items:center;gap:16px}.hc.c0{justify-content:flex-end}.hc.c1{flex-direction:row-reverse;justify-content:flex-end}.hc .ks{flex:none}
 .hr .ks i{width:36px;height:36px;line-height:32px;font-size:24px}.pr2 .sp{width:0}.pr2 .tn{flex:none}
-.pr2 .ks{justify-content:center}</style><div id=fb></div><div id=cr class="g row"></div><div id=full class=g></div><div id=pop></div><script>""" + COMMON + r"""
+.pr2 .ks{justify-content:center}</style><style>.pr2 .tn.r{text-align:right}
+.win{position:relative;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.win .cup{width:130px;height:130px;object-fit:cover;border-radius:20px}.win .wf{width:450px;height:300px;object-fit:cover;border-radius:30px;border:10px solid #fff;animation:pin .9s both}
+.win .wt{font-size:46px;letter-spacing:14px;color:#19e6e6}.win .wn{font-size:150px;line-height:1.1;animation:up .9s .3s both}
+.win .ws{font-size:54px;background:#fff;color:#08080c;border-radius:16px;padding:2px 40px}.win .wg{font-size:34px;color:#cfd3ee}
+.cf{position:absolute;top:-40px;width:16px;height:30px;animation:fall 4s linear infinite}
+.win>*:not(.cf){position:relative;z-index:1}
+@keyframes fall{to{transform:translateY(1100px) rotate(720deg)}}</style><style>
+.wx{position:relative;height:1020px;overflow:hidden;border-radius:36px;border:6px solid transparent;background:radial-gradient(ellipse at 50% 38%,var(--c) -30%,#0b0d1c 68%) padding-box,linear-gradient(120deg,#ffe58a,#b8860b,#fff3c4,#b8860b,#ffe58a) border-box;box-shadow:0 30px 90px #000c;animation:wxin .7s both}
+.wx .rays{position:absolute;left:50%;top:400px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(#ffd76a1c 0 7deg,transparent 7deg 18deg);border-radius:50%;animation:spin 40s linear infinite}
+.wx>*:not(.rays):not(.cf){position:relative;z-index:2}.wx .cf{z-index:1;width:12px;height:24px;border-radius:3px}
+.wtop{display:flex;justify-content:center;align-items:center;gap:24px;padding-top:28px;font-size:40px;letter-spacing:6px;color:#ffe9a8;animation:drop .7s .2s both}.wtop img{width:96px;height:96px;border-radius:18px;object-fit:cover}
+.wflag{width:520px;height:330px;margin:30px auto 0;border-radius:28px;padding:8px;background:linear-gradient(135deg,#fff3c4,#c8951a,#fff3c4);box-shadow:0 0 90px #ffd76a88;overflow:hidden;animation:pop2 .9s .35s cubic-bezier(.2,1.6,.4,1) both}
+.wflag>*:first-child{display:block;width:100%;height:100%;border-radius:21px;object-fit:cover}
+.wflag i{position:absolute;top:-20%;left:-40%;width:22%;height:140%;background:#ffffff66;transform:skewX(-20deg);animation:shine 3s 1.4s infinite}
+.wlab{text-align:center;font-size:56px;letter-spacing:26px;color:#ffd76a;margin-top:24px;padding-left:26px;animation:drop .7s .7s both}
+.wname{text-align:center;font-size:160px;line-height:1;white-space:nowrap;text-shadow:0 6px 0 #00000066,0 0 50px #ffd76a66;animation:pop2 .8s .85s both}
+.wres{display:flex;justify-content:center;align-items:center;gap:22px;width:max-content;margin:22px auto 0;padding:12px 30px;background:#05060ee6;border-radius:22px;border:2px solid #ffd76a66;font-size:48px;animation:up .7s 1.1s both}
+.wres img,.wres .fl{width:78px;height:52px;border-radius:8px;object-fit:cover}.wres b{background:#fff;color:#08080c;border-radius:12px;padding:0 24px;font-size:58px}
+.wpen{width:max-content;margin:12px auto 0;background:#ffd76a;color:#08080c;border-radius:30px;padding:2px 30px;font-size:34px;animation:up .7s 1.25s both}
+.wsc{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 60px 0;font-size:32px}.wsc span{background:#ffffff1f;border-radius:30px;padding:4px 24px;animation:up .6s 1.4s both}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes shine{0%{left:-40%}45%,100%{left:130%}}
+@keyframes pop2{from{opacity:0;transform:scale(.4)}}@keyframes drop{from{opacity:0;transform:translateY(-50px)}}@keyframes wxin{from{opacity:0;transform:scale(.94)}}
+</style><style>
+.wx{background:#08080c8c;border:0;box-shadow:none}
+.wx::before{content:'';position:absolute;inset:0;border-radius:36px;padding:8px;background:linear-gradient(120deg,#ff7b7b,#12c96b,#2f55ff,#a78bfa);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:3}
+.wx .rays{background:repeating-conic-gradient(#19e6e60d 0 7deg,transparent 7deg 18deg)}
+.wtop{color:#fff;width:max-content;margin:24px auto 0;padding:10px 34px;background:#08080ce6;border-radius:20px}.wtop img{width:80px;height:80px}
+.wflag{background:linear-gradient(135deg,#ff7b7b,#12c96b,#2f55ff,#a78bfa);box-shadow:0 16px 50px #000a;margin-top:24px}
+.wlab{width:max-content;margin:22px auto 8px;font-size:46px;letter-spacing:18px;padding:0 24px 0 42px;background:#19e6e6;color:#08080c;border-radius:12px}
+.wname{text-shadow:0 4px 0 #000,0 0 24px #000}
+.wres{background:#08080cee;border:5px solid transparent;background:linear-gradient(#08080c,#08080c) padding-box,linear-gradient(90deg,#ff7b7b,#12c96b,#2f55ff,#a78bfa) border-box}
+.wres b{background:#7ff2d0}.wpen{background:#19e6e6}.wsc span{background:#08080cd9}
+</style><div id=fb></div><div id=cr class="g row"></div><div id=full class=g></div><div id=pop></div><script>""" + COMMON + r"""
 let S,rev=-1,off=0,last=null;
 const badge=t=>`<div style="background:${E(S.t[t].c)}">${pic({img:S.t[t].logo})}${E(S.t[t].s)}</div>`;
 const balls=a=>a.map(x=>`<span class="ball ${x=='4'?'r4':x=='6'?'r6':x[0]=='W'&&x!='Wd'&&!x.startsWith('Wd')?'W':''}">${E(x)}</span>`).join('');
@@ -308,11 +341,33 @@ setInterval(()=>{let P2=S&&S.pen,on=!!(P2&&S.sport=='football'&&S.show&&S.screen
  let body=row(0)+row(1);
  if(P2.all){let h2=Math.min(64,Math.floor(640/Math.max(5,len)));
   let cell=(t,i)=>{let k=P2.k[t][i];return `<div class="hc c${t}">${k?`<span>${E(k.n)}</span><div class=ks>${mark(k)}</div>`:''}</div>`};
-  body=`<div class=pr2>${team(0)}<span class=tot>${sc(0)}</span><span class=tot>${sc(1)}</span><span class=sp></span>${team(1)}</div>`+Array.from({length:len},(_,i)=>`<div class=hr style="height:${h2}px;font-size:${Math.min(36,h2-14)}px">${cell(0,i)}<b>${i+1}</b>${cell(1,i)}</div>`).join('')}
+  body=`<div class=pr2>${team(0)}<span class=tot>${sc(0)}</span><span class=tot>${sc(1)}</span><span class="tn r" style="border-bottom:6px solid ${E(S.t[1].c)}">${E(S.t[1].n)}</span>${flag(S.t[1])}</div>`+Array.from({length:len},(_,i)=>`<div class=hr style="height:${h2}px;font-size:${Math.min(36,h2-14)}px">${cell(0,i)}<b>${i+1}</b>${cell(1,i)}</div>`).join('')}
  let l=P2.last!=null&&P2.k[P2.last].at(-1);
  let foot=P2.win!=null?`${E(S.t[P2.win].n)} WIN ${sc(P2.win)}-${sc(1-P2.win)} ON PENALTIES`:!P2.all&&l?`${E(l.n)}: ${l.g?'SCORED':l.r=='save'?'SAVED':'MISSED'}`:'';
  let h=`<div class=ph2>PENALTY SHOOTOUT${page&&!P2.all?' · SUDDEN DEATH':''}</div><div class=frame><div style="border-radius:20px;overflow:hidden;background:#08080c">${body}</div></div>${foot?`<div class=pf>${foot}</div>`:''}`;
  if(h!==penH){penH=h;pen.innerHTML=h}},200);
+
+function result(){let f=S.f,P2=S.pen,g=f.g;if(P2&&P2.win!=null)return{t:P2.win,pen:P2.k.map(k=>k.filter(x=>x.g).length)};return g[0]==g[1]?{t:null}:{t:g[0]>g[1]?0:1}}
+const full12=full;
+full=function(){if(S.sport!='football'||S.screen!='winner')return full12();
+ let r=result(),f=S.f,t=r.t,head=E([S.title,S.stage].filter(x=>x).join(' · ')),line=`${E(S.t[0].n)} ${f.g[0]} - ${f.g[1]} ${E(S.t[1].n)}`;
+ if(t==null)return `<div class="card win"><div class=wt>${head}</div><div class=wn>DRAW</div><div class=ws>${line}</div></div>`;
+ let colors=[S.t[t].c,'#ffd23f','#ffffff','#19e6e6'],conf=Array.from({length:60},(_,i)=>`<i class=cf style="left:${(i*37)%100}%;background:${E(colors[i%4])};animation-delay:-${(i*.53)%4}s"></i>`).join('');
+ let scorers=f.ev.filter(e=>e.k=='Goal'&&e.t==t&&e.n).map(e=>E(e.n)+' '+e.m+"'").join(' &nbsp;·&nbsp; ');
+ return `<div class="card win">${conf}${S.logo?`<img class=cup src="${E(S.logo)}">`:''}<div class=wt>${head}</div>${S.t[t].logo?`<img class=wf src="${E(S.t[t].logo)}">`:`<span class=wf style="display:block;background:${E(S.t[t].c)}"></span>`}<div class=wn>${E(S.t[t].n)}</div><div class=wt>WINNERS</div><div class=ws>${line}${r.pen?` &nbsp;(PEN ${r.pen[0]}-${r.pen[1]})`:''}</div><div class=wg>${scorers}</div></div>`};
+
+const full13=full;
+full=function(){if(S.sport!='football'||S.screen!='winner')return full13();
+ let r=result(),t=r.t;if(t==null)return full13();
+ let f=S.f,T=S.t[t],head=E([S.title,S.stage].filter(x=>x).join(' · ')),colors=['#19e6e6','#a78bfa','#12c96b',T.c];
+ let conf=Array.from({length:70},(_,i)=>`<i class=cf style="left:${(i*41)%100}%;background:${E(colors[i%4])};animation-delay:-${(i*.37)%5}s;animation-duration:${4+i%3}s"></i>`).join('');
+ let by=new Map();f.ev.filter(e=>e.k=='Goal'&&e.t==t&&e.n).forEach(e=>by.set(e.n,[...(by.get(e.n)||[]),e.m+"'"]));
+ let name=E(T.n),size=Math.min(160,Math.floor(3200/Math.max(1,T.n.length)));
+ return `<div class=wx style="--c:${E(T.c)}"><div class=rays></div>${conf}<div class=wtop>${S.logo?`<img src="${E(S.logo)}">`:''}<span>${head}</span></div>
+ <div class=wflag>${T.logo?`<img src="${E(T.logo)}">`:`<span style="background:${E(T.c)}"></span>`}<i></i></div>
+ <div class=wlab>${S.stage=='Final'?'CHAMPIONS':'WINNERS'}</div><div class=wname style="font-size:${size}px">${name}</div>
+ <div class=wres>${flag(S.t[0])}<span>${E(S.t[0].s)}</span><b>${f.g[0]} - ${f.g[1]}</b><span>${E(S.t[1].s)}</span>${flag(S.t[1])}</div>
+ ${r.pen?`<div class=wpen>PENALTIES ${r.pen[0]} - ${r.pen[1]}</div>`:''}<div class=wsc>${[...by].map(([n,m])=>`<span>${E(n)} ${m.join(', ')}</span>`).join('')}</div></div>`};
 poll()</script>"""
 
 CONTROL = r"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>
@@ -559,6 +614,13 @@ const render9=render;
 render=function(){render9();if(S.sport!='football'||tab!='Match')return;
  let h=[...m.querySelectorAll('h3')].find(x=>x.textContent=='Added time'),end={'1st half':'45:00','2nd half':'90:00','ET 1st':'105:00','ET 2nd':'120:00'}[S.f.period];
  if(h)h.insertAdjacentHTML('afterend',`<div class=box>${end?`Ekhon <b>${PN[S.f.period]}</b>: clock <b>${end}</b> e theme, tarpor extra time alada gonbe.`:'Khela cholche na, tai added time dorkar nei.'}<br>90 minute er added time er jonno <b>2nd half</b> ei thakun. <b>Extra 1st</b> shudhu draw hole.</div>`)};
+
+const render12=render;
+render=function(){render12();if(S.sport!='football')return;
+ let win=S.pen&&S.pen.win!=null?S.pen.win:S.f.g[0]==S.f.g[1]?null:S.f.g[0]>S.f.g[1]?0:1;
+ let b=`<h3>Match sesh</h3>`+grid(btn('🏆 '+(win==null?'Draw screen':E(S.t[win].n)+' winner screen'),"show_('winner')",S.screen=='winner'?'y':'green')+btn('Score bar e firun',"show_('bar')"));
+ if(tab=='Screen')m.insertAdjacentHTML('afterbegin',b);
+ if(tab=='Match'&&(['FT','AET'].includes(S.f.period)||S.pen&&S.pen.win!=null))m.insertAdjacentHTML('afterbegin',b)};
 </script>"""
 
 class H(BaseHTTPRequestHandler):
